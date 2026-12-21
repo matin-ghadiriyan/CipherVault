@@ -1,0 +1,12 @@
+{% extends "errors/base_error.html" %}
+
+{% block title %}CipherVault | Unauthorized{% endblock %}
+{% block icon %}⌑{% endblock %}
+{% block icon_class %}unauthorized{% endblock %}
+{% block heading %}Authentication Required{% endblock %}
+{% block code %}401{% endblock %}
+
+{% block description %}
+You need to authenticate before accessing this resource.
+Please verify your credentials and try again.
+{% endblock %}

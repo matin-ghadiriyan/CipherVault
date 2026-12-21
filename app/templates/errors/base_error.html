@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b1120">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>{% block title %}CipherVault | Error{% endblock %}</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/errors.css') }}"
+    >
+
+    <script
+        src="{{ url_for('static', filename='js/errors.js') }}"
+        defer
+    ></script>
+</head>
+
+<body>
+    <main class="error-container">
+
+        <header class="brand">
+            <div class="brand-icon">C</div>
+            <span>CipherVault</span>
+        </header>
+
+        <section class="error-card">
+
+            <div class="error-icon {% block icon_class %}{% endblock %}">
+                {% block icon %} ! {% endblock %}
+            </div>
+
+            <span class="error-label">SYSTEM RESPONSE</span>
+
+            <h1>{% block heading %}Something went wrong{% endblock %}</h1>
+
+            <div class="error-code">
+                ERROR <span>{% block code %}000{% endblock %}</span>
+            </div>
+
+            <p class="error-description">
+                {% block description %}{% endblock %}
+            </p>
+
+            <div class="error-actions">
+                <button class="primary-button" data-action="back">
+                    Go Back
+                </button>
+
+                <button class="secondary-button" data-action="reload">
+                    Try Again
+                </button>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <span>Protected by CipherVault</span>
+            <span>Secure Infrastructure</span>
+        </footer>
+
+    </main>
+</body>
+</html>
