@@ -33,9 +33,6 @@ class AppFlask():
                         }
                     }
                 ), status
-    def main(self) -> Flask:
-        
-        # --- return the app ---
-        return self.app
+    def main(self) -> Flask:return self.app
 
 App = AppFlask
