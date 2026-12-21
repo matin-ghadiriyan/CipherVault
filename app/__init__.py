@@ -13,10 +13,8 @@ class AppFlask():
     def _add_error_handler(self, status:int) -> None:
         @self.app.errorhandler(status)
         def handle_error(error:HTTPException) -> tuple[Response, int] | tuple[str, int]:
-            if request.method == 'GET':
-                return render_template(f'errors/{status}.html'), status
-            else:
-                return jsonify(
+            if request.method == 'GET':return render_template(f'errors/{status}.html'), status
+            else:return jsonify(
                     {
                         "success": False,
                         "error": {
