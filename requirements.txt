@@ -1,0 +1,32 @@
+#===================== Flask Core =====================
+
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+
+#===================== Database =====================
+
+PyMySQL
+
+#===================== Authentication =====================
+
+Flask-JWT-Extended
+argon2-cffi
+
+#===================== API =====================
+
+Flask-Smorest
+marshmallow
+
+#===================== Security =====================
+
+cryptography
+Flask-Limiter
+
+#===================== Configuration =====================
+
+python-dotenv
+
+#===================== Logging =====================
+
+structlog

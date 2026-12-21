@@ -1,0 +1,97 @@
+#===================== Python =====================
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+#===================== Virtual Environment =====================
+
+.venv/
+venv/
+env/
+ENV/
+
+#===================== Environment Variables =====================
+
+.env
+.env.*
+!.env.example
+
+#===================== IDE =====================
+
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+#===================== Testing =====================
+
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.pytest_cache/
+.hypothesis/
+
+#===================== Type Checking =====================
+
+.mypy_cache/
+.dmypy.json
+.pyre/
+
+#===================== Linting =====================
+
+.ruff_cache/
+
+#===================== Build =====================
+
+build/
+dist/
+*.egg-info/
+.eggs/
+
+#===================== Logs =====================
+
+*.log
+logs/
+
+#===================== Database =====================
+
+*.db
+*.sqlite
+*.sqlite3
+
+#===================== Migrations Cache =====================
+
+migrations/__pycache__/
+
+#===================== Operating System =====================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+#===================== Temporary Files =====================
+
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+#===================== Security =====================
+
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets.json
+credentials.json
+
+#===================== Coverage =====================
+
+coverage.xml
