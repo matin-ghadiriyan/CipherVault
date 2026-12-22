@@ -1,0 +1,682 @@
+{% extends "base.html" %}
+
+{% block title %}
+CipherVault | مدیریت امن اسرار
+{% endblock %}
+
+{% block description %}
+CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمزهای دیتابیس،
+کلیدهای رمزنگاری و اطلاعات حساس برنامه‌ها است.
+{% endblock %}
+
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+
+{% block content %}
+
+<!-- ==================== HERO ==================== -->
+
+<section class="hero-section" id="home">
+
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
+
+    <div class="container hero-container">
+
+        <div class="hero-content">
+
+            <span class="section-badge">
+                <span class="status-dot"></span>
+                مدیریت هوشمند اطلاعات حساس
+            </span>
+
+            <h1>
+                تمام اسرار برنامه‌هایتان،
+                <span class="gradient-text">در یک مکان امن.</span>
+            </h1>
+
+            <p class="hero-description">
+
+                CipherVault یک پلتفرم متمرکز برای ذخیره‌سازی،
+                مدیریت و محافظت از اطلاعات حساس برنامه‌ها است.
+
+                API Keyها، رمزهای دیتابیس و کلیدهای رمزنگاری
+                خود را با ساختاری امن و قابل‌کنترل مدیریت کنید.
+
+            </p>
+
+
+            <div class="hero-actions">
+
+                <a href="#features" class="button button-primary">
+
+                    آشنایی با قابلیت‌ها
+
+                    <span aria-hidden="true">←</span>
+
+                </a>
+
+                <a href="https://github.com/matin-ghadiriyan/CipherVault"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button button-secondary">
+
+                    مشاهده پروژه در GitHub
+
+                    <span aria-hidden="true">↗</span>
+
+                </a>
+
+            </div>
+
+
+            <div class="hero-trust">
+
+                <span class="trust-icon">✓</span>
+
+                <span>
+                    طراحی‌شده با تمرکز بر امنیت، کنترل و توسعه‌پذیری
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Dashboard Preview -->
+
+        <div class="hero-visual">
+
+            <div class="dashboard-window">
+
+                <div class="dashboard-header">
+
+                    <div class="window-controls">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <span class="dashboard-title">
+                        CipherVault Console
+                    </span>
+
+                    <span class="dashboard-status">
+                        Preview
+                    </span>
+
+                </div>
+
+
+                <div class="dashboard-body">
+
+                    <aside class="dashboard-sidebar">
+
+                        <div class="sidebar-logo">
+                            <span class="mini-logo">C</span>
+                            <span>CipherVault</span>
+                        </div>
+
+                        <div class="sidebar-item active">
+                            <span>▦</span>
+                            نمای کلی
+                        </div>
+
+                        <div class="sidebar-item">
+                            <span>◈</span>
+                            پروژه‌ها
+                        </div>
+
+                        <div class="sidebar-item">
+                            <span>◆</span>
+                            اسرار
+                        </div>
+
+                        <div class="sidebar-item">
+                            <span>⌘</span>
+                            کلیدها
+                        </div>
+
+                        <div class="sidebar-item">
+                            <span>◷</span>
+                            گزارش‌ها
+                        </div>
+
+                    </aside>
+
+
+                    <div class="dashboard-content">
+
+                        <div class="dashboard-welcome">
+
+                            <div>
+                                <span class="dashboard-overline">
+                                    WORKSPACE OVERVIEW
+                                </span>
+
+                                <h3>نمای کلی Workspace</h3>
+                            </div>
+
+                            <span class="workspace-label">
+                                Personal
+                            </span>
+
+                        </div>
+
+
+                        <div class="stat-grid">
+
+                            <div class="stat-card">
+
+                                <span>پروژه‌ها</span>
+
+                                <strong>04</strong>
+
+                                <small>Projects</small>
+
+                            </div>
+
+                            <div class="stat-card">
+
+                                <span>اسرار</span>
+
+                                <strong>28</strong>
+
+                                <small>Secrets</small>
+
+                            </div>
+
+                            <div class="stat-card">
+
+                                <span>محیط‌ها</span>
+
+                                <strong>09</strong>
+
+                                <small>Environments</small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="secret-panel">
+
+                            <div class="panel-heading">
+
+                                <strong>آخرین Secrets</strong>
+
+                                <span>نمونهٔ نمایشی</span>
+
+                            </div>
+
+
+                            <div class="secret-row">
+
+                                <div class="secret-icon">K</div>
+
+                                <div class="secret-info">
+
+                                    <strong>DATABASE_URL</strong>
+                                    <small>Backend API</small>
+
+                                </div>
+
+                                <span class="secret-value">
+                                    ••••••••••••
+                                </span>
+
+                            </div>
+
+
+                            <div class="secret-row">
+
+                                <div class="secret-icon">A</div>
+
+                                <div class="secret-info">
+
+                                    <strong>API_KEY</strong>
+                                    <small>Payment Service</small>
+
+                                </div>
+
+                                <span class="secret-value">
+                                    ••••••••••••
+                                </span>
+
+                            </div>
+
+
+                            <div class="secret-row">
+
+                                <div class="secret-icon">E</div>
+
+                                <div class="secret-info">
+
+                                    <strong>ENCRYPTION_KEY</strong>
+                                    <small>Storage Service</small>
+
+                                </div>
+
+                                <span class="secret-value">
+                                    ••••••••••••
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="encryption-status">
+
+                            <span class="status-icon">✓</span>
+
+                            <div>
+                                <strong>Security Overview</strong>
+                                <small>Illustrative interface</small>
+                            </div>
+
+                            <span class="encrypted-label">
+                                Encrypted
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="floating-card floating-card-top">
+
+                <span class="floating-icon">◆</span>
+
+                <div>
+                    <strong>Secure Storage</strong>
+                    <small>مخزن امن اطلاعات</small>
+                </div>
+
+            </div>
+
+
+            <div class="floating-card floating-card-bottom">
+
+                <span class="floating-icon">↻</span>
+
+                <div>
+                    <strong>Key Management</strong>
+                    <small>مدیریت کلیدها</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================== FEATURES ==================== -->
+
+<section class="features-section section-padding" id="features">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-badge">
+                قابلیت‌های اصلی
+            </span>
+
+            <h2>
+                مدیریت اسرار، فراتر از ذخیره‌سازی
+            </h2>
+
+            <p>
+                تمام ابزارهای موردنیاز برای مدیریت چرخهٔ عمر
+                اطلاعات حساس را در یک پلتفرم متمرکز کنید.
+            </p>
+
+        </div>
+
+
+        <div class="features-grid">
+
+            <article class="feature-card reveal">
+
+                <div class="feature-icon">◈</div>
+
+                <h3>رمزنگاری اطلاعات</h3>
+
+                <p>
+                    محافظت از Secrets با الگوریتم‌های رمزنگاری
+                    استاندارد و طراحی مبتنی بر Envelope Encryption.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card reveal">
+
+                <div class="feature-icon">⌘</div>
+
+                <h3>مدیریت کلیدها</h3>
+
+                <p>
+                    مدیریت چرخهٔ عمر کلیدهای رمزنگاری،
+                    نسخه‌بندی و امکان چرخش کلیدها.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card reveal">
+
+                <div class="feature-icon">♙</div>
+
+                <h3>کنترل دسترسی</h3>
+
+                <p>
+                    مدیریت دسترسی کاربران و سرویس‌ها
+                    بر اساس نقش‌ها و سطح مجوزها.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card reveal">
+
+                <div class="feature-icon">◷</div>
+
+                <h3>گزارش فعالیت‌ها</h3>
+
+                <p>
+                    ثبت رویدادهای مهم و نگهداری تاریخچهٔ
+                    دسترسی‌ها برای بررسی و ممیزی امنیتی.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card reveal">
+
+                <div class="feature-icon">↻</div>
+
+                <h3>چرخش کلیدها</h3>
+
+                <p>
+                    فراهم‌کردن امکان جایگزینی و مدیریت
+                    نسخه‌های جدید کلیدهای رمزنگاری.
+                </p>
+
+            </article>
+
+
+            <article class="feature-card reveal">
+
+                <div class="feature-icon">▦</div>
+
+                <h3>مدیریت چند پروژه</h3>
+
+                <p>
+                    تفکیک Workspaceها، پروژه‌ها و محیط‌های
+                    توسعه، آزمایش و تولید.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================== SECURITY ==================== -->
+
+<section class="security-section section-padding" id="security">
+
+    <div class="container security-container">
+
+        <div class="security-content reveal">
+
+            <span class="section-badge">
+                Security by Design
+            </span>
+
+            <h2>
+                امنیت باید از معماری شروع شود.
+            </h2>
+
+            <p>
+                امنیت در CipherVault یک قابلیت جانبی نیست.
+                ساختار سیستم از ابتدا با درنظرگرفتن محرمانگی
+                اطلاعات، کنترل دسترسی و قابلیت ممیزی طراحی می‌شود.
+            </p>
+
+
+            <ul class="security-list">
+
+                <li>
+                    <span>✓</span>
+                    رمزنگاری داده‌های حساس
+                </li>
+
+                <li>
+                    <span>✓</span>
+                    جداسازی کلیدهای رمزنگاری از پایگاه داده
+                </li>
+
+                <li>
+                    <span>✓</span>
+                    کنترل دسترسی مبتنی بر نقش
+                </li>
+
+                <li>
+                    <span>✓</span>
+                    ثبت رویدادهای امنیتی
+                </li>
+
+                <li>
+                    <span>✓</span>
+                    نسخه‌بندی و مدیریت چرخهٔ عمر Secrets
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="security-visual reveal">
+
+            <div class="security-orbit orbit-one"></div>
+            <div class="security-orbit orbit-two"></div>
+
+            <div class="security-core">
+
+                <svg viewBox="0 0 24 24" fill="none">
+
+                    <path d="M12 2.5L20 6V11.5C20 16.4 16.7 20 12 21.5C7.3 20 4 16.4 4 11.5V6L12 2.5Z"
+                          stroke="currentColor"
+                          stroke-width="1.5"/>
+
+                    <path d="M9 12L11 14L15.5 9.5"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                </svg>
+
+                <strong>Protected</strong>
+
+                <span>By Design</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================== WORKFLOW ==================== -->
+
+<section class="workflow-section section-padding" id="workflow">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-badge">
+                نحوهٔ کار
+            </span>
+
+            <h2>
+                ساختاری ساده برای مدیریت پیچیدگی
+            </h2>
+
+            <p>
+                اطلاعات حساس در یک ساختار سلسله‌مراتبی
+                و قابل‌کنترل سازمان‌دهی می‌شوند.
+            </p>
+
+        </div>
+
+
+        <div class="workflow-grid">
+
+            <article class="workflow-card reveal">
+
+                <span class="workflow-number">01</span>
+
+                <div class="workflow-icon">▦</div>
+
+                <h3>Workspace</h3>
+
+                <p>
+                    ایجاد فضای کاری شخصی یا سازمانی
+                    برای مدیریت منابع.
+                </p>
+
+            </article>
+
+
+            <article class="workflow-card reveal">
+
+                <span class="workflow-number">02</span>
+
+                <div class="workflow-icon">◈</div>
+
+                <h3>Project</h3>
+
+                <p>
+                    تفکیک اطلاعات حساس بر اساس
+                    پروژه‌های مختلف.
+                </p>
+
+            </article>
+
+
+            <article class="workflow-card reveal">
+
+                <span class="workflow-number">03</span>
+
+                <div class="workflow-icon">⌘</div>
+
+                <h3>Environment</h3>
+
+                <p>
+                    جداسازی اطلاعات محیط‌های
+                    Development، Testing و Production.
+                </p>
+
+            </article>
+
+
+            <article class="workflow-card reveal">
+
+                <span class="workflow-number">04</span>
+
+                <div class="workflow-icon">◆</div>
+
+                <h3>Secrets</h3>
+
+                <p>
+                    ذخیره و مدیریت اطلاعات حساس
+                    با سیاست‌های امنیتی مشخص.
+                </p>
+
+            </article>
+
+        </div>
+
+
+        <div class="workflow-structure reveal">
+
+            <span>Workspace</span>
+            <span class="structure-arrow">←</span>
+            <span>Project</span>
+            <span class="structure-arrow">←</span>
+            <span>Environment</span>
+            <span class="structure-arrow">←</span>
+            <span>Secrets</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================== CTA ==================== -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="cta-content reveal">
+
+            <span class="section-badge">
+                CipherVault Project
+            </span>
+
+            <h2>
+                مدیریت امن اسرار را جدی بگیرید.
+            </h2>
+
+            <p>
+                برای مشاهدهٔ کد منبع، ساختار پروژه و
+                روند توسعهٔ CipherVault به مخزن GitHub مراجعه کنید.
+            </p>
+
+            <a href="https://github.com/matin-ghadiriyan/CipherVault"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="button button-primary">
+
+                مشاهده مخزن GitHub
+
+                <span aria-hidden="true">↗</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/index.js') }}" defer></script>
+{% endblock %}
