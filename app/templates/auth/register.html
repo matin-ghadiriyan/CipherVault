@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}ثبت نام | CipherVault{% endblock %}
+{% block styles %}
+<style>
+.auth-wrap{min-height:calc(100vh - var(--header-height));display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.auth-card{width:100%;max-width:440px;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.auth-card h1{font-size:22px;margin-bottom:6px}
+.auth-card p.sub{color:var(--text-secondary);font-size:14px;margin-bottom:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;margin-bottom:6px;color:var(--text-secondary)}
+.field input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);outline:none;transition:border-color var(--transition)}
+.field input:focus{border-color:var(--accent)}
+.btn{width:100%;padding:12px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-secondary));color:#041019;font-weight:700;cursor:pointer;border:none;transition:transform var(--transition),opacity var(--transition)}
+.btn:hover{transform:translateY(-1px);opacity:.95}
+.link{color:var(--accent);font-size:13px}
+.alt{text-align:center;margin-top:18px;font-size:13px;color:var(--text-secondary)}
+</style>
+{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>ثبت نام در CipherVault</h1>
+    <p class="sub">ایجاد حساب کاربری جدید</p>
+    <form method="post" action="{{ url_for('log.register') }}">
+      <div class="field">
+        <label>ایمیل</label>
+        <input type="email" name="email" required>
+      </div>
+      <div class="field">
+        <label>نام کاربری</label>
+        <input type="text" name="username" required>
+      </div>
+      <div class="field">
+        <label>رمز عبور</label>
+        <input type="password" name="password" required>
+      </div>
+      <div class="field">
+        <label>تکرار رمز عبور</label>
+        <input type="password" name="confirm_password" required>
+      </div>
+      <button class="btn" type="submit">ثبت نام</button>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    </form>
+    <div class="alt">قبلاً ثبت نام کرده‌اید؟ <a class="link" href="{{ url_for('log.login') }}">ورود</a></div>
+  </div>
+</div>
+{% endblock %}

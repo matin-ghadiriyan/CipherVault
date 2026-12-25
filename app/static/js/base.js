@@ -66,6 +66,17 @@ if (menuToggle && navigation) {
 }
 
 
+// ==================== FLASH MESSAGE CLOSING ====================
+
+document.querySelectorAll(".flash-close").forEach((button) => {
+    button.addEventListener("click", () => {
+        const flash = button.closest(".flash");
+        if (flash) {
+            flash.remove();
+        }
+    });
+});
+
 // ==================== CURRENT YEAR ====================
 
 const currentYear = document.querySelector("#current-year");

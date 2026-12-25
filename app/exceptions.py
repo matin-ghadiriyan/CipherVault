@@ -6,3 +6,6 @@ class YourPassswordIsNotCorrect(Exception):
 
 class YourEmailIsNotCorrect(Exception):
     pass
+
+class YourDataIsNone(Exception):
+    pass

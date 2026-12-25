@@ -1,10 +1,10 @@
-from sqlalchemy import String, Integer
 from sqlalchemy.orm import Mapped, mapped_column
-
+from sqlalchemy import String, Integer
+from flask_login import UserMixin
 from .db import db
 
 
-class User(db.Model):
+class User(db.Model, UserMixin):
     __tablename__ = 'users'
 
     id: Mapped[int] = mapped_column(

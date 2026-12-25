@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}داشبورد | CipherVault{% endblock %}
+{% block styles %}
+<style>
+.dash{padding:40px 20px}
+.dash .container{max-width:var(--container-width);margin:0 auto}
+.dash-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px}
+.dash-head h1{font-size:26px}
+.dash-head .muted{color:var(--text-secondary);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{color:var(--text-secondary);font-size:13px}
+.card .val{font-size:28px;font-weight:700;color:var(--accent);margin:10px 0}
+.logout{display:inline-block;padding:8px 14px;border-radius:10px;border:1px solid var(--border);color:var(--text-secondary);font-size:13px}
+.logout:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+{% endblock %}
+{% block content %}
+<div class="dash">
+  <div class="container">
+    <div class="dash-head">
+      <div>
+        <h1>داشبورد</h1>
+        <p class="muted">خوش آمدید{% if user %}، {{ user.username or user.email }}{% endif %}</p>
+      </div>
+      <a class="logout" href="{{ url_for('log.logout') }}">خروج</a>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>پروژه‌ها</h3><div class="val">0</div><p>پروژه‌های فعال شما</p></div>
+      <div class="card"><h3>اسرار</h3><div class="val">0</div><p>اسرار ذخیره‌شده</p></div>
+      <div class="card"><h3>کلیدها</h3><div class="val">0</div><p>کلیدهای رمزنگاری</p></div>
+      <div class="card"><h3>محیط‌ها</h3><div class="val">0</div><p>محیط‌های تعریف‌شده</p></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

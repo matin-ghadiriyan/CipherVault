@@ -11,29 +11,235 @@
 
     <meta name="theme-color" content="#080d19">
 
+    <link rel="icon" href="{{ url_for('static', filename='img/icon.ico') }}">
+
     <title>{% block title %}CipherVault | مدیریت امن اسرار{% endblock %}</title>
 
     <!-- Base Styles -->
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/base.css') }}">
 
+    <!-- Flash Messages Styles -->
+    <style>
+        /* ===================== Flash Messages ===================== */
+
+        #flash-container {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 99999;
+
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            width: min(380px, calc(100vw - 30px));
+            pointer-events: none;
+        }
+
+        .flash-message {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 17px 18px 21px;
+
+            border: 1px solid #334155;
+            border-radius: 12px;
+
+            background: #111827;
+            color: #f8fafc;
+
+            box-shadow: 0 10px 35px #00000040;
+
+            overflow: hidden;
+            pointer-events: auto;
+
+            animation: flash-enter 0.4s ease forwards;
+        }
+
+        .flash-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 30px;
+            height: 30px;
+
+            border-radius: 50%;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .flash-text {
+            flex: 1;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .flash-close {
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+
+            font-size: 23px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .flash-close:hover {
+            color: white;
+        }
+
+        /* Success */
+
+        .flash-success {
+            border-color: #16a34a;
+        }
+
+        .flash-success .flash-icon {
+            background: #16a34a25;
+            color: #4ade80;
+        }
+
+        /* Danger / Error */
+
+        .flash-danger,
+        .flash-error {
+            border-color: #dc2626;
+        }
+
+        .flash-danger .flash-icon,
+        .flash-error .flash-icon {
+            background: #dc262625;
+            color: #f87171;
+        }
+
+        /* Warning */
+
+        .flash-warning {
+            border-color: #d97706;
+        }
+
+        .flash-warning .flash-icon {
+            background: #d9770625;
+            color: #fbbf24;
+        }
+
+        /* Info */
+
+        .flash-info {
+            border-color: #2563eb;
+        }
+
+        .flash-info .flash-icon {
+            background: #2563eb25;
+            color: #60a5fa;
+        }
+
+        /* Progress Bar */
+
+        .flash-progress {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+
+            width: 100%;
+            height: 3px;
+
+            background: #38bdf8;
+            transform-origin: right;
+
+            animation: flash-progress 5s linear forwards;
+        }
+
+        /* Animations */
+
+        @keyframes flash-enter {
+            from {
+                opacity: 0;
+                transform: translateX(-35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes flash-exit {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+                max-height: 100px;
+                margin-bottom: 0;
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(-35px);
+                max-height: 0;
+                margin-bottom: -12px;
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+        }
+
+        @keyframes flash-progress {
+            from {
+                transform: scaleX(1);
+            }
+
+            to {
+                transform: scaleX(0);
+            }
+        }
+
+        .flash-message.removing {
+            animation: flash-exit 0.4s ease forwards;
+            pointer-events: none;
+        }
+
+        @media (max-width: 480px) {
+            #flash-container {
+                top: 15px;
+                right: 15px;
+                width: calc(100vw - 30px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .flash-message,
+            .flash-progress {
+                animation-duration: 0.01ms;
+            }
+        }
+    </style>
+
     <!-- Page Specific Styles -->
     {% block styles %}{% endblock %}
+
 </head>
 
 <body>
+
+    <!-- ===================== Header ===================== -->
 
     <header class="site-header">
 
         <div class="container header-container">
 
             <a href="{{ url_for('main.index') }}" class="brand">
+
                 <span class="brand-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none">
                         <path d="M12 2.8L20 6V11.5C20 16.4 16.7 20 12 21.5C7.3 20 4 16.4 4 11.5V6L12 2.8Z"
                               stroke="currentColor"
                               stroke-width="1.7"
                               stroke-linejoin="round"/>
+
                         <path d="M9 12L11 14L15.5 9.5"
                               stroke="currentColor"
                               stroke-width="1.7"
@@ -43,7 +249,9 @@
                 </span>
 
                 <span class="brand-name">CipherVault</span>
+
             </a>
+
 
             <button class="menu-toggle"
                     type="button"
@@ -56,6 +264,7 @@
                 <span></span>
 
             </button>
+
 
             <nav class="navigation" id="primary-navigation">
 
@@ -76,13 +285,35 @@
 
             </nav>
 
+
+            {% if current_user.is_authenticated %}
+
+                <a href="{{ url_for('log.logout') }}"
+                   class="header-action">
+                    خروج
+                </a>
+
+            {% else %}
+
+                <a href="{{ url_for('log.login') }}"
+                   class="header-action">
+                    ورود
+                </a>
+
+                <a href="{{ url_for('log.register') }}"
+                   class="header-action">
+                    ثبت نام
+                </a>
+
+            {% endif %}
+
+
             <a href="https://github.com/matin-ghadiriyan/CipherVault"
                target="_blank"
                rel="noopener noreferrer"
                class="header-action">
 
-                مشاهده در GitHub
-
+                GitHub
                 <span aria-hidden="true">↗</span>
 
             </a>
@@ -92,12 +323,70 @@
     </header>
 
 
+    <!-- ===================== Flash Messages ===================== -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            <div id="flash-container" aria-live="polite">
+
+                {% for category, message in messages %}
+
+                    <div class="flash-message flash-{{ category }}"
+                         role="alert">
+
+                        <span class="flash-icon" aria-hidden="true">
+
+                            {% if category == 'success' %}
+                                ✓
+                            {% elif category in ['danger', 'error'] %}
+                                ✕
+                            {% elif category == 'warning' %}
+                                ⚠
+                            {% elif category == 'info' %}
+                                ⓘ
+                            {% else %}
+                                ●
+                            {% endif %}
+
+                        </span>
+
+                        <span class="flash-text">
+                            {{ message }}
+                        </span>
+
+                        <button type="button"
+                                class="flash-close"
+                                aria-label="بستن پیام">
+
+                            &times;
+
+                        </button>
+
+                        <div class="flash-progress"></div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- ===================== Main Content ===================== -->
+
     <main id="main-content">
 
         {% block content %}{% endblock %}
 
     </main>
 
+
+    <!-- ===================== Footer ===================== -->
 
     <footer class="site-footer" id="about">
 
@@ -158,6 +447,51 @@
         </div>
 
     </footer>
+
+
+    <!-- ===================== Flash JavaScript ===================== -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const messages = document.querySelectorAll(".flash-message");
+
+            const DISPLAY_TIME = 5000;
+            const ANIMATION_TIME = 400;
+
+            function removeMessage(message) {
+
+                if (message.classList.contains("removing")) {
+                    return;
+                }
+
+                message.classList.add("removing");
+
+                setTimeout(() => {
+                    message.remove();
+                }, ANIMATION_TIME);
+
+            }
+
+            messages.forEach((message) => {
+
+                const closeButton = message.querySelector(".flash-close");
+
+                const timer = setTimeout(() => {
+                    removeMessage(message);
+                }, DISPLAY_TIME);
+
+                closeButton.addEventListener("click", () => {
+
+                    clearTimeout(timer);
+                    removeMessage(message);
+
+                });
+
+            });
+
+        });
+    </script>
 
 
     <!-- Base JavaScript -->
