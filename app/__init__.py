@@ -1,6 +1,8 @@
 from .exceptions import YourDataIsDuplicated, YourPasswordIsNotCorrect, YourEmailIsNotCorrect, YourDataIsNone
-from flask import Flask, render_template, Blueprint, Response
+from flask import Flask, render_template, Blueprint, Response, g, request
+from .exceptions import YourDataIsDuplicated, YourPasswordIsNotCorrect, YourEmailIsNotCorrect, YourDataIsNone
 from .extensions import limiter, csrf, migrate, login_manager
+from .i18n import DEFAULT_LANGUAGE, LANGUAGE_COOKIE, LANGUAGE_COOKIE_MAX_AGE, LANGUAGE_CODES, get_locale, gettext
 from werkzeug.exceptions import HTTPException
 from typing import Callable, Type
 from .database import db, User
@@ -39,7 +41,35 @@ class AppFlask():
 
         @login_manager.user_loader
         def load_user(user_id:int) -> User | None:return db.session.get(User, int(user_id))
-        
+
+        self.app.jinja_env.globals["t"] = gettext
+        self.app.before_request(self._set_language)
+        self.app.after_request(self._remember_language)
+        self.app.context_processor(self._inject_i18n)
+
+    def _set_language(self) -> None:
+        g.lang = get_locale()
+        g.lang_dir = "rtl" if g.lang == "fa" else "ltr"
+
+    def _remember_language(self, response: Response) -> Response:
+        requested = request.args.get("lang")
+        if requested in LANGUAGE_CODES:
+            response.set_cookie(
+                LANGUAGE_COOKIE,
+                requested,
+                max_age=LANGUAGE_COOKIE_MAX_AGE,
+                samesite="Lax",
+                path="/",
+            )
+        return response
+
+    def _inject_i18n(self) -> dict[str, object]:
+        return {
+            "t": gettext,
+            "lang": getattr(g, "lang", DEFAULT_LANGUAGE),
+            "lang_dir": getattr(g, "lang_dir", "rtl"),
+        }
+
     def _add_blueprint(self, blueprint:Callable[[], list[Blueprint]]) -> None:
         for bp in blueprint():self.app.register_blueprint(bp)
     def _add_error_handler(self, status:Type[Exception] | int, template:str) -> None:

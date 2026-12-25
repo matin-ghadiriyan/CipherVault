@@ -1,11 +1,11 @@
 {% extends "errors/base_error.html" %}
 
-{% block title %}CipherVault | Not Found{% endblock %}
+{% block title %}{{ t('error.404.title') }}{% endblock %}
 {% block icon %}⚠{% endblock %}
 {% block icon_class %}warning{% endblock %}
-{% block heading %}Not Found{% endblock %}
+{% block heading %}{{ t('error.404.heading') }}{% endblock %}
 {% block code %}404{% endblock %}
 
 {% block description %}
-The server could not have this page
+{{ t('error.404.description') }}
 {% endblock %}

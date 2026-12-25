@@ -3,6 +3,7 @@ from flask_login import current_user, logout_user, login_required
 from ...auth import RegisterForm, LoginForm, Service
 from werkzeug.wrappers.response import Response
 from ...extensions import limiter
+from ...i18n import t
 
 log = Blueprint('log', __name__)
 
@@ -11,7 +12,7 @@ log = Blueprint('log', __name__)
 @limiter.limit("5 per minute")
 def login() -> str | Response:
     if current_user.is_authenticated:
-        return redirect(url_for('dashboard.dashboard'))
+        return redirect(url_for('dashboard.dashboard_view'))
 
     form = LoginForm()
 
@@ -20,12 +21,11 @@ def login() -> str | Response:
             email=form.email.data,
             password=form.password.data
         ).login()
-        flash("خوش آمدید!", "success")
-        return redirect(url_for('dashboard.dashboard'))
-    else:flash(f"{form.errors}", "error")
+        flash(t("flash.login_success"), "success")
+        return redirect(url_for('dashboard.dashboard_view'))
 
     if request.method == "POST" and not form.validate():
-        flash("لطفاً اطلاعات وارد شده را بررسی کنید.", "error")
+        flash(t("flash.form_error"), "error")
 
     return render_template("auth/login.html", form=form)
 
@@ -44,12 +44,11 @@ def register() -> str | Response:
             password=form.password.data,
             email=form.email.data
         ).register()
-        flash("ثبت نام شما انجام شد. خوش آمدید!", "success")
+        flash(t("flash.register_success"), "success")
         return redirect(url_for('dashboard.dashboard_view'))
-    else:flash(f"{form.errors}", "error")
 
     if request.method == "POST" and not form.validate():
-        flash("لطفاً فیلدهای فرم را بررسی و دوباره تلاش کنید.", "error")
+        flash(t("flash.form_error"), "error")
 
     return render_template("auth/register.html", form=form)
 

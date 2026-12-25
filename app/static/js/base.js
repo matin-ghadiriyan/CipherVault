@@ -12,7 +12,7 @@ function closeMenu() {
 
     navigation.classList.remove("is-open");
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "باز کردن منو");
+    menuToggle.setAttribute("aria-label", "Ø¨Ø§Ø² Ú©Ø±Ø¯Ù† Ù…Ù†Ùˆ");
 }
 
 
@@ -25,9 +25,9 @@ function toggleMenu() {
 
     menuToggle.setAttribute("aria-expanded", String(isOpen));
 
-    menuToggle.setAttribute(
+menuToggle.setAttribute(
         "aria-label",
-        isOpen ? "بستن منو" : "باز کردن منو"
+        isOpen ? menuToggle.dataset.closeLabel : menuToggle.dataset.openLabel
     );
 }
 

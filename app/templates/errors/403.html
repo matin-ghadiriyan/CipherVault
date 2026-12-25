@@ -1,12 +1,11 @@
 {% extends "errors/base_error.html" %}
 
-{% block title %}CipherVault | Forbidden{% endblock %}
+{% block title %}{{ t('error.403.title') }}{% endblock %}
 {% block icon %}⛨{% endblock %}
 {% block icon_class %}forbidden{% endblock %}
-{% block heading %}Access Forbidden{% endblock %}
+{% block heading %}{{ t('error.403.heading') }}{% endblock %}
 {% block code %}403{% endblock %}
 
 {% block description %}
-You don't have permission to access this resource.
-Contact your workspace administrator if you believe this is a mistake.
+{{ t('error.403.description') }}
 {% endblock %}

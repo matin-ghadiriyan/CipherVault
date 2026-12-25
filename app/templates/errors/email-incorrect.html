@@ -1,12 +1,11 @@
 {% extends "errors/base_error.html" %}
 
-{% block title %}CipherVault | Invalid Email{% endblock %}
+{% block title %}{{ t('error.email_incorrect.title') }}{% endblock %}
 {% block icon %}⚠{% endblock %}
 {% block icon_class %}unauthorized{% endblock %}
-{% block heading %}Invalid Email{% endblock %}
+{% block heading %}{{ t('error.email_incorrect.heading') }}{% endblock %}
 {% block code %}CREDENTIALS{% endblock %}
 
 {% block description %}
-The email you entered is not registered or not verified.
-Please check your email and try again.
+{{ t('error.email_incorrect.description') }}
 {% endblock %}

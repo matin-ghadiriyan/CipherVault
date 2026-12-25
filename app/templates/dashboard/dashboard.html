@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}داشبورد | CipherVault{% endblock %}
+{% block title %}{{ t('dashboard.title') }}{% endblock %}
 {% block styles %}
 <style>
 .dash{padding:40px 20px}
@@ -21,16 +21,16 @@
   <div class="container">
     <div class="dash-head">
       <div>
-        <h1>داشبورد</h1>
-        <p class="muted">خوش آمدید{% if user %}، {{ user.username or user.email }}{% endif %}</p>
+        <h1>{{ t('dashboard.heading') }}</h1>
+        <p class="muted">{{ t('dashboard.greeting') }}{{ user.username or user.email }}</p>
       </div>
-      <a class="logout" href="{{ url_for('log.logout') }}">خروج</a>
+      <a class="logout" href="{{ url_for('log.logout') }}">{{ t('dashboard.logout') }}</a>
     </div>
     <div class="cards">
-      <div class="card"><h3>پروژه‌ها</h3><div class="val">0</div><p>پروژه‌های فعال شما</p></div>
-      <div class="card"><h3>اسرار</h3><div class="val">0</div><p>اسرار ذخیره‌شده</p></div>
-      <div class="card"><h3>کلیدها</h3><div class="val">0</div><p>کلیدهای رمزنگاری</p></div>
-      <div class="card"><h3>محیط‌ها</h3><div class="val">0</div><p>محیط‌های تعریف‌شده</p></div>
+      <div class="card"><h3>{{ t('dashboard.projects') }}</h3><div class="val">0</div><p>{{ t('dashboard.projects_description') }}</p></div>
+      <div class="card"><h3>{{ t('dashboard.secrets') }}</h3><div class="val">0</div><p>{{ t('dashboard.secrets_description') }}</p></div>
+      <div class="card"><h3>{{ t('dashboard.keys') }}</h3><div class="val">0</div><p>{{ t('dashboard.keys_description') }}</p></div>
+      <div class="card"><h3>{{ t('dashboard.environments') }}</h3><div class="val">0</div><p>{{ t('dashboard.environments_description') }}</p></div>
     </div>
   </div>
 </div>

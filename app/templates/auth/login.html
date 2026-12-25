@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}ورود | CipherVault{% endblock %}
+{% block title %}{{ t('login.title') }}{% endblock %}
 {% block styles %}
 <style>
 .auth-wrap{min-height:calc(100vh - var(--header-height));display:flex;align-items:center;justify-content:center;padding:40px 20px}
@@ -20,26 +20,26 @@
 {% block content %}
 <div class="auth-wrap">
   <div class="auth-card">
-    <h1>ورود به CipherVault</h1>
-    <p class="sub">مدیریت امن اسرار و کلیدهای رمزنگاری</p>
+    <h1>{{ t('login.heading') }}</h1>
+    <p class="sub">{{ t('login.subtitle') }}</p>
     <form method="post" action="{{ url_for('log.login') }}">
       <div class="field">
-        <label>ایمیل</label>
-        <input type="email" name="email" required>
+        <label for="email">{{ t('login.email') }}</label>
+        <input type="email" id="email" name="email" required>
       </div>
       <div class="field">
-        <label>رمز عبور</label>
-        <input type="password" name="password" required>
+        <label for="password">{{ t('login.password') }}</label>
+        <input type="password" id="password" name="password" required>
       </div>
       <div class="row">
-        <label><input type="checkbox" name="remember_me"> مرا به خاطر بسپار</label>
-        <a class="link" href="{{ url_for('log.register') }}">ثبت نام</a>
+        <label><input type="checkbox" name="remember_me"> {{ t('login.remember') }}</label>
+        <a class="link" href="{{ url_for('log.register') }}">{{ t('login.signup') }}</a>
       </div>
       <!--add the csrf token-->
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <button class="btn" type="submit">ورود</button>
+      <button class="btn" type="submit">{{ t('login.submit') }}</button>
     </form>
-    <div class="alt">حساب ندارید؟ <a class="link" href="{{ url_for('log.register') }}">ثبت نام کنید</a></div>
+    <div class="alt">{{ t('login.no_account') }} <a class="link" href="{{ url_for('log.register') }}">{{ t('login.no_account_action') }}</a></div>
   </div>
 </div>
 {% endblock %}

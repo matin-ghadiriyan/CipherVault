@@ -1,12 +1,11 @@
 {% extends "errors/base_error.html" %}
 
-{% block title %}CipherVault | Missing Data{% endblock %}
+{% block title %}{{ t('error.data_none.title') }}{% endblock %}
 {% block icon %}⚠{% endblock %}
 {% block icon_class %}warning{% endblock %}
-{% block heading %}Missing Information{% endblock %}
+{% block heading %}{{ t('error.data_none.heading') }}{% endblock %}
 {% block code %}REQUIRED{% endblock %}
 
 {% block description %}
-Some required information is missing.
-Please fill in all fields and try again.
+{{ t('error.data_none.description') }}
 {% endblock %}

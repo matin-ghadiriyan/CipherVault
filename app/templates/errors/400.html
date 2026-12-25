@@ -1,12 +1,11 @@
 {% extends "errors/base_error.html" %}
 
-{% block title %}CipherVault | Bad Request{% endblock %}
+{% block title %}{{ t('error.400.title') }}{% endblock %}
 {% block icon %}⚠{% endblock %}
 {% block icon_class %}warning{% endblock %}
-{% block heading %}Bad Request{% endblock %}
+{% block heading %}{{ t('error.400.heading') }}{% endblock %}
 {% block code %}400{% endblock %}
 
 {% block description %}
-The server could not process your request.
-Please check your submitted information and try again.
+{{ t('error.400.description') }}
 {% endblock %}

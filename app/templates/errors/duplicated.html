@@ -1,12 +1,11 @@
 {% extends "errors/base_error.html" %}
 
-{% block title %}CipherVault | Duplicated Data{% endblock %}
+{% block title %}{{ t('error.duplicated.title') }}{% endblock %}
 {% block icon %}🔄{% endblock %}
 {% block icon_class %}warning{% endblock %}
-{% block heading %}Duplicated Data{% endblock %}
+{% block heading %}{{ t('error.duplicated.heading') }}{% endblock %}
 {% block code %}DUPLICATED{% endblock %}
 
 {% block description %}
-The email or username you entered is already registered.
-Please use different credentials or sign in instead.
+{{ t('error.duplicated.description') }}
 {% endblock %}

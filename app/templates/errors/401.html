@@ -1,12 +1,11 @@
 {% extends "errors/base_error.html" %}
 
-{% block title %}CipherVault | Unauthorized{% endblock %}
+{% block title %}{{ t('error.401.title') }}{% endblock %}
 {% block icon %}⌑{% endblock %}
 {% block icon_class %}unauthorized{% endblock %}
-{% block heading %}Authentication Required{% endblock %}
+{% block heading %}{{ t('error.401.heading') }}{% endblock %}
 {% block code %}401{% endblock %}
 
 {% block description %}
-You need to authenticate before accessing this resource.
-Please verify your credentials and try again.
+{{ t('error.401.description') }}
 {% endblock %}

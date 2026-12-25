@@ -1,12 +1,11 @@
 {% extends "base.html" %}
 
 {% block title %}
-CipherVault | مدیریت امن اسرار
+{{ t('base.title') }}
 {% endblock %}
 
 {% block description %}
-CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمزهای دیتابیس،
-کلیدهای رمزنگاری و اطلاعات حساس برنامه‌ها است.
+{{ t('index.description') }}
 {% endblock %}
 
 
@@ -31,21 +30,17 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
             <span class="section-badge">
                 <span class="status-dot"></span>
-                مدیریت هوشمند اطلاعات حساس
+                {{ t('index.hero.badge') }}
             </span>
 
             <h1>
-                تمام اسرار برنامه‌هایتان،
-                <span class="gradient-text">در یک مکان امن.</span>
+                {{ t('index.hero.title') }}
+                <span class="gradient-text">{{ t('index.hero.title_highlight') }}</span>
             </h1>
 
             <p class="hero-description">
 
-                CipherVault یک پلتفرم متمرکز برای ذخیره‌سازی،
-                مدیریت و محافظت از اطلاعات حساس برنامه‌ها است.
-
-                API Keyها، رمزهای دیتابیس و کلیدهای رمزنگاری
-                خود را با ساختاری امن و قابل‌کنترل مدیریت کنید.
+                {{ t('index.hero.description') }}
 
             </p>
 
@@ -54,7 +49,7 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
                 <a href="#features" class="button button-primary">
 
-                    آشنایی با قابلیت‌ها
+                    {{ t('index.hero.cta_features') }}
 
                     <span aria-hidden="true">←</span>
 
@@ -65,7 +60,7 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
                    rel="noopener noreferrer"
                    class="button button-secondary">
 
-                    مشاهده پروژه در GitHub
+                    {{ t('index.hero.cta_github') }}
 
                     <span aria-hidden="true">↗</span>
 
@@ -79,7 +74,7 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
                 <span class="trust-icon">✓</span>
 
                 <span>
-                    طراحی‌شده با تمرکز بر امنیت، کنترل و توسعه‌پذیری
+                    {{ t('index.hero.trust') }}
                 </span>
 
             </div>
@@ -123,27 +118,27 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
                         <div class="sidebar-item active">
                             <span>▦</span>
-                            نمای کلی
+                            {{ t('index.sidebar.overview') }}
                         </div>
 
                         <div class="sidebar-item">
                             <span>◈</span>
-                            پروژه‌ها
+                            {{ t('index.sidebar.projects') }}
                         </div>
 
                         <div class="sidebar-item">
                             <span>◆</span>
-                            اسرار
+                            {{ t('index.sidebar.secrets') }}
                         </div>
 
                         <div class="sidebar-item">
                             <span>⌘</span>
-                            کلیدها
+                            {{ t('index.sidebar.keys') }}
                         </div>
 
                         <div class="sidebar-item">
                             <span>◷</span>
-                            گزارش‌ها
+                            {{ t('index.sidebar.reports') }}
                         </div>
 
                     </aside>
@@ -155,14 +150,14 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
                             <div>
                                 <span class="dashboard-overline">
-                                    WORKSPACE OVERVIEW
+                                    {{ t('index.dashboard.overline') }}
                                 </span>
 
-                                <h3>نمای کلی Workspace</h3>
+                                <h3>{{ t('index.dashboard.title') }}</h3>
                             </div>
 
                             <span class="workspace-label">
-                                Personal
+                                {{ t('index.dashboard.workspace') }}
                             </span>
 
                         </div>
@@ -172,31 +167,25 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
                             <div class="stat-card">
 
-                                <span>پروژه‌ها</span>
+                                <span>{{ t('index.stat.projects') }}</span>
 
                                 <strong>04</strong>
 
-                                <small>Projects</small>
-
                             </div>
 
                             <div class="stat-card">
 
-                                <span>اسرار</span>
+                                <span>{{ t('index.stat.secrets') }}</span>
 
                                 <strong>28</strong>
 
-                                <small>Secrets</small>
-
                             </div>
 
                             <div class="stat-card">
 
-                                <span>محیط‌ها</span>
+                                <span>{{ t('index.stat.environments') }}</span>
 
                                 <strong>09</strong>
-
-                                <small>Environments</small>
 
                             </div>
 
@@ -207,9 +196,9 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
                             <div class="panel-heading">
 
-                                <strong>آخرین Secrets</strong>
+                                <strong>{{ t('index.secrets.title') }}</strong>
 
-                                <span>نمونهٔ نمایشی</span>
+                                <span>{{ t('index.secrets.sample') }}</span>
 
                             </div>
 
@@ -275,12 +264,12 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
                             <span class="status-icon">✓</span>
 
                             <div>
-                                <strong>Security Overview</strong>
-                                <small>Illustrative interface</small>
+                                <strong>{{ t('index.security_overview') }}</strong>
+                                <small>{{ t('index.illustrative') }}</small>
                             </div>
 
                             <span class="encrypted-label">
-                                Encrypted
+                                {{ t('index.encrypted') }}
                             </span>
 
                         </div>
@@ -297,8 +286,8 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
                 <span class="floating-icon">◆</span>
 
                 <div>
-                    <strong>Secure Storage</strong>
-                    <small>مخزن امن اطلاعات</small>
+                    <strong>{{ t('index.floating.storage_title') }}</strong>
+                    <small>{{ t('index.floating.storage_desc') }}</small>
                 </div>
 
             </div>
@@ -309,8 +298,8 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
                 <span class="floating-icon">↻</span>
 
                 <div>
-                    <strong>Key Management</strong>
-                    <small>مدیریت کلیدها</small>
+                    <strong>{{ t('index.floating.key_title') }}</strong>
+                    <small>{{ t('index.floating.key_desc') }}</small>
                 </div>
 
             </div>
@@ -331,16 +320,15 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
         <div class="section-heading reveal">
 
             <span class="section-badge">
-                قابلیت‌های اصلی
+                {{ t('index.features.badge') }}
             </span>
 
             <h2>
-                مدیریت اسرار، فراتر از ذخیره‌سازی
+                {{ t('index.features.title') }}
             </h2>
 
             <p>
-                تمام ابزارهای موردنیاز برای مدیریت چرخهٔ عمر
-                اطلاعات حساس را در یک پلتفرم متمرکز کنید.
+                {{ t('index.features.description') }}
             </p>
 
         </div>
@@ -352,11 +340,10 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
                 <div class="feature-icon">◈</div>
 
-                <h3>رمزنگاری اطلاعات</h3>
+                <h3>{{ t('index.features.encryption.title') }}</h3>
 
                 <p>
-                    محافظت از Secrets با الگوریتم‌های رمزنگاری
-                    استاندارد و طراحی مبتنی بر Envelope Encryption.
+                    {{ t('index.features.encryption.description') }}
                 </p>
 
             </article>
@@ -366,11 +353,10 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
                 <div class="feature-icon">⌘</div>
 
-                <h3>مدیریت کلیدها</h3>
+                <h3>{{ t('index.features.keys.title') }}</h3>
 
                 <p>
-                    مدیریت چرخهٔ عمر کلیدهای رمزنگاری،
-                    نسخه‌بندی و امکان چرخش کلیدها.
+                    {{ t('index.features.keys.description') }}
                 </p>
 
             </article>
@@ -380,11 +366,10 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
                 <div class="feature-icon">♙</div>
 
-                <h3>کنترل دسترسی</h3>
+                <h3>{{ t('index.features.access.title') }}</h3>
 
                 <p>
-                    مدیریت دسترسی کاربران و سرویس‌ها
-                    بر اساس نقش‌ها و سطح مجوزها.
+                    {{ t('index.features.access.description') }}
                 </p>
 
             </article>
@@ -394,11 +379,10 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
                 <div class="feature-icon">◷</div>
 
-                <h3>گزارش فعالیت‌ها</h3>
+                <h3>{{ t('index.features.audit.title') }}</h3>
 
                 <p>
-                    ثبت رویدادهای مهم و نگهداری تاریخچهٔ
-                    دسترسی‌ها برای بررسی و ممیزی امنیتی.
+                    {{ t('index.features.audit.description') }}
                 </p>
 
             </article>
@@ -408,11 +392,10 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
                 <div class="feature-icon">↻</div>
 
-                <h3>چرخش کلیدها</h3>
+                <h3>{{ t('index.features.rotation.title') }}</h3>
 
                 <p>
-                    فراهم‌کردن امکان جایگزینی و مدیریت
-                    نسخه‌های جدید کلیدهای رمزنگاری.
+                    {{ t('index.features.rotation.description') }}
                 </p>
 
             </article>
@@ -422,11 +405,10 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
                 <div class="feature-icon">▦</div>
 
-                <h3>مدیریت چند پروژه</h3>
+                <h3>{{ t('index.features.projects.title') }}</h3>
 
                 <p>
-                    تفکیک Workspaceها، پروژه‌ها و محیط‌های
-                    توسعه، آزمایش و تولید.
+                    {{ t('index.features.projects.description') }}
                 </p>
 
             </article>
@@ -447,17 +429,15 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
         <div class="security-content reveal">
 
             <span class="section-badge">
-                Security by Design
+                {{ t('index.security.badge') }}
             </span>
 
             <h2>
-                امنیت باید از معماری شروع شود.
+                {{ t('index.security.title') }}
             </h2>
 
             <p>
-                امنیت در CipherVault یک قابلیت جانبی نیست.
-                ساختار سیستم از ابتدا با درنظرگرفتن محرمانگی
-                اطلاعات، کنترل دسترسی و قابلیت ممیزی طراحی می‌شود.
+                {{ t('index.security.description') }}
             </p>
 
 
@@ -465,27 +445,27 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
 
                 <li>
                     <span>✓</span>
-                    رمزنگاری داده‌های حساس
+                    {{ t('index.security.item1') }}
                 </li>
 
                 <li>
                     <span>✓</span>
-                    جداسازی کلیدهای رمزنگاری از پایگاه داده
+                    {{ t('index.security.item2') }}
                 </li>
 
                 <li>
                     <span>✓</span>
-                    کنترل دسترسی مبتنی بر نقش
+                    {{ t('index.security.item3') }}
                 </li>
 
                 <li>
                     <span>✓</span>
-                    ثبت رویدادهای امنیتی
+                    {{ t('index.security.item4') }}
                 </li>
 
                 <li>
                     <span>✓</span>
-                    نسخه‌بندی و مدیریت چرخهٔ عمر Secrets
+                    {{ t('index.security.item5') }}
                 </li>
 
             </ul>
@@ -536,16 +516,15 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
         <div class="section-heading reveal">
 
             <span class="section-badge">
-                نحوهٔ کار
+                {{ t('index.workflow.badge') }}
             </span>
 
             <h2>
-                ساختاری ساده برای مدیریت پیچیدگی
+                {{ t('index.workflow.title') }}
             </h2>
 
             <p>
-                اطلاعات حساس در یک ساختار سلسله‌مراتبی
-                و قابل‌کنترل سازمان‌دهی می‌شوند.
+                {{ t('index.workflow.description') }}
             </p>
 
         </div>
@@ -562,8 +541,7 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
                 <h3>Workspace</h3>
 
                 <p>
-                    ایجاد فضای کاری شخصی یا سازمانی
-                    برای مدیریت منابع.
+                    {{ t('index.workflow.workspace.description') }}
                 </p>
 
             </article>
@@ -578,8 +556,7 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
                 <h3>Project</h3>
 
                 <p>
-                    تفکیک اطلاعات حساس بر اساس
-                    پروژه‌های مختلف.
+                    {{ t('index.workflow.project.description') }}
                 </p>
 
             </article>
@@ -594,8 +571,7 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
                 <h3>Environment</h3>
 
                 <p>
-                    جداسازی اطلاعات محیط‌های
-                    Development، Testing و Production.
+                    {{ t('index.workflow.environment.description') }}
                 </p>
 
             </article>
@@ -610,8 +586,7 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
                 <h3>Secrets</h3>
 
                 <p>
-                    ذخیره و مدیریت اطلاعات حساس
-                    با سیاست‌های امنیتی مشخص.
+                    {{ t('index.workflow.secrets.description') }}
                 </p>
 
             </article>
@@ -645,16 +620,15 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
         <div class="cta-content reveal">
 
             <span class="section-badge">
-                CipherVault Project
+                {{ t('index.cta.badge') }}
             </span>
 
             <h2>
-                مدیریت امن اسرار را جدی بگیرید.
+                {{ t('index.cta.title') }}
             </h2>
 
             <p>
-                برای مشاهدهٔ کد منبع، ساختار پروژه و
-                روند توسعهٔ CipherVault به مخزن GitHub مراجعه کنید.
+                {{ t('index.cta.description') }}
             </p>
 
             <a href="https://github.com/matin-ghadiriyan/CipherVault"
@@ -662,7 +636,7 @@ CipherVault یک پلتفرم برای مدیریت امن API Keyها، رمز�
                rel="noopener noreferrer"
                class="button button-primary">
 
-                مشاهده مخزن GitHub
+                {{ t('index.cta.button') }}
 
                 <span aria-hidden="true">↗</span>
 

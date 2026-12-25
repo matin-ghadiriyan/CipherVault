@@ -211,7 +211,62 @@ button:hover {
 }
 
 @media (max-width: 480px) {
-    .error-card {
+.error-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.error-header .brand {
+    margin-bottom: 0;
+}
+
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+
+    flex-shrink: 0;
+
+    padding: 3px;
+
+    border: 1px solid var(--surface-border);
+    border-radius: 9px;
+}
+
+.lang-option {
+    min-width: 34px;
+
+    padding: 5px 7px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
+    border-radius: 6px;
+}
+
+.lang-option:hover {
+    color: var(--text);
+}
+
+.lang-option.is-active {
+    color: #082032;
+    background: var(--primary);
+}
+
+.lang-divider {
+    width: 1px;
+    height: 14px;
+
+    background: var(--surface-border);
+}
+
+.error-card {
         padding: 38px 20px;
     }
 
