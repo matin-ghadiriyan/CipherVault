@@ -1,5 +1,5 @@
-from .exceptions import YourDataIsDuplicated, YourPassswordIsNotCorrect, YourEmailIsNotCorrect, YourDataIsNone
-from flask import Flask, render_template, Blueprint, request, jsonify, Response
+from .exceptions import YourDataIsDuplicated, YourPasswordIsNotCorrect, YourEmailIsNotCorrect, YourDataIsNone
+from flask import Flask, render_template, Blueprint, Response
 from .extensions import limiter, csrf, migrate, login_manager
 from werkzeug.exceptions import HTTPException
 from typing import Callable, Type
@@ -12,7 +12,7 @@ ERROR_TEMPLATES: dict[Type[Exception] | int, str] = {
     403: "errors/403.html",
     401: "errors/401.html",
     YourDataIsDuplicated: "errors/duplicated.html",
-    YourPassswordIsNotCorrect: "errors/password-incorrect.html",
+    YourPasswordIsNotCorrect: "errors/password-incorrect.html",
     YourEmailIsNotCorrect: "errors/email-incorrect.html",
     YourDataIsNone: "errors/data-none.html",
 }

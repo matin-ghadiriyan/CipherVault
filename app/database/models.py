@@ -1,14 +1,17 @@
 from sqlalchemy.orm import Mapped, mapped_column
-from sqlalchemy import String, Integer
+from sqlalchemy import String
 from flask_login import UserMixin
 from .db import db
 
 
 class User(db.Model, UserMixin):
     __tablename__ = 'users'
+    def __init__(self, email: str, password: str, username: str):
+        self.email = email
+        self.password = password
+        self.username = username
 
     id: Mapped[int] = mapped_column(
-        Integer,
         primary_key=True,
         autoincrement=True
     )

@@ -1,0 +1,32 @@
+@BaseURL = "http://localhost:5000"
+
+###login
+GET @{{BaseURL}}/login
+
+###Login POST
+POST @{{BaseURL}}/login
+{"Content-Type: application/json"}
+{
+    "email": "saedehmaki1393@gmail.com",
+    "password": "password"
+}
+
+###Logout POST
+POST @{{BaseURL}}/logout
+{"Content-Type: application/json"}
+{
+    "email": "saedehmaki1393@gmail.com",
+    "password": "password"
+}
+
+###Register GET
+GET @{{BaseURL}}/register
+
+###Register POST
+POST @{{BaseURL}}/register
+{"Content-Type: application/json"}
+{
+    "email": "saedehmaki1393@gmail.com",
+    "password": "password",
+    "username": "saedeh"
+}

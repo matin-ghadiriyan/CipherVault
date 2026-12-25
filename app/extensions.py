@@ -3,7 +3,13 @@ from flask_limiter.util import get_remote_address
 from config import SecretConfig
 from flask_wtf.csrf import CSRFProtect
 from flask_migrate import Migrate
-from flask_login import LoginManager
+from flask_login import LoginManager as AppLoginManager
+
+class LoginManager(AppLoginManager):
+    login_view: str | None
+
+    def __init__(self):
+        super().__init__()
 
 login_manager = LoginManager()
 migrate = Migrate()

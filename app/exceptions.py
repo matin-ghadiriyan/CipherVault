@@ -1,7 +1,7 @@
 class YourDataIsDuplicated(Exception):
     pass
 
-class YourPassswordIsNotCorrect(Exception):
+class YourPasswordIsNotCorrect(Exception):
     pass
 
 class YourEmailIsNotCorrect(Exception):
