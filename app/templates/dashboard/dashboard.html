@@ -1,37 +1,158 @@
 {% extends "base.html" %}
-{% block title %}{{ t('dashboard.title') }}{% endblock %}
+
+{% block title %}
+    {{ t('dashboard.title') }}
+{% endblock %}
+
 {% block styles %}
 <style>
-.dash{padding:40px 20px}
-.dash .container{max-width:var(--container-width);margin:0 auto}
-.dash-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px}
-.dash-head h1{font-size:26px}
-.dash-head .muted{color:var(--text-secondary);font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px}
-.card h3{font-size:16px;margin-bottom:8px}
-.card p{color:var(--text-secondary);font-size:13px}
-.card .val{font-size:28px;font-weight:700;color:var(--accent);margin:10px 0}
-.logout{display:inline-block;padding:8px 14px;border-radius:10px;border:1px solid var(--border);color:var(--text-secondary);font-size:13px}
-.logout:hover{color:var(--accent);border-color:var(--accent)}
+.dash {
+    padding: 40px 20px;
+}
+
+.dash .container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.dash-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.dash-head h1 {
+    font-size: 26px;
+}
+
+.dash-head .muted {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.card .val {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 10px 0;
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--accent);
+    font-size: 13px;
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+.logout {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.logout:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
 </style>
 {% endblock %}
+
 {% block content %}
+
 <div class="dash">
-  <div class="container">
-    <div class="dash-head">
-      <div>
-        <h1>{{ t('dashboard.heading') }}</h1>
-        <p class="muted">{{ t('dashboard.greeting') }}{{ user.username or user.email }}</p>
-      </div>
-      <a class="logout" href="{{ url_for('log.logout') }}">{{ t('dashboard.logout') }}</a>
+    <div class="container">
+
+        <div class="dash-head">
+            <div>
+                <h1>{{ t('dashboard.heading') }}</h1>
+
+                <p class="muted">
+                    {{ t('dashboard.greeting') }}{{ user.username or user.email }}
+                </p>
+            </div>
+
+            <a class="logout" href="{{ url_for('log.logout') }}">
+                {{ t('dashboard.logout') }}
+            </a>
+        </div>
+
+        <div class="cards">
+
+            <!-- Projects -->
+            <div class="card">
+                <h3>{{ t('dashboard.projects') }}</h3>
+
+                <div class="val">{{ projects }}</div>
+
+                <p>{{ t('dashboard.projects_description') }}</p>
+
+                <a class="card-link" href="{{ url_for('bp.project_list') }}">
+                    {{ t('dashboard.projects') }}
+                </a>
+            </div>
+
+            <!-- Secrets -->
+            <div class="card">
+                <h3>{{ t('dashboard.secrets') }}</h3>
+
+                <div class="val">0</div>
+
+                <p>{{ t('dashboard.secrets_description') }}</p>
+            </div>
+
+            <!-- Keys -->
+            <div class="card">
+                <h3>{{ t('dashboard.keys') }}</h3>
+
+                <div class="val">0</div>
+
+                <p>{{ t('dashboard.keys_description') }}</p>
+            </div>
+
+            <!-- Environments -->
+            <div class="card">
+                <h3>{{ t('dashboard.environments') }}</h3>
+
+                <div class="val">0</div>
+
+                <p>{{ t('dashboard.environments_description') }}</p>
+            </div>
+
+        </div>
     </div>
-    <div class="cards">
-      <div class="card"><h3>{{ t('dashboard.projects') }}</h3><div class="val">0</div><p>{{ t('dashboard.projects_description') }}</p></div>
-      <div class="card"><h3>{{ t('dashboard.secrets') }}</h3><div class="val">0</div><p>{{ t('dashboard.secrets_description') }}</p></div>
-      <div class="card"><h3>{{ t('dashboard.keys') }}</h3><div class="val">0</div><p>{{ t('dashboard.keys_description') }}</p></div>
-      <div class="card"><h3>{{ t('dashboard.environments') }}</h3><div class="val">0</div><p>{{ t('dashboard.environments_description') }}</p></div>
-    </div>
-  </div>
 </div>
+
 {% endblock %}

@@ -4,6 +4,7 @@ from config import SecretConfig
 from flask_wtf.csrf import CSRFProtect
 from flask_migrate import Migrate
 from flask_login import LoginManager as AppLoginManager
+from .service.views.project import ProjectService
 
 class LoginManager(AppLoginManager):
     login_view: str | None
@@ -11,6 +12,7 @@ class LoginManager(AppLoginManager):
     def __init__(self):
         super().__init__()
 
+project = ProjectService()
 login_manager = LoginManager()
 migrate = Migrate()
 csrf = CSRFProtect()

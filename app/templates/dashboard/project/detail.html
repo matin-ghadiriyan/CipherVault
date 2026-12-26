@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ t('project.detail.title') }}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/project.css') }}">
+{% endblock %}
+{% block content %}
+<div class="project-page">
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <h1>{{ t('project.detail.heading') }}</h1>
+        <p class="muted">{{ project.name }}</p>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="{{ url_for('bp.project_list') }}">
+          {{ t('project.detail.back') }}
+        </a>
+        <a class="btn btn-secondary" href="{{ url_for('bp.project_update', project_id=project.id) }}">
+          {{ t('project.detail.edit') }}
+        </a>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="detail-head">
+        <h1>{{ project.name }}</h1>
+      </div>
+
+      <div class="detail-body">
+        <dl class="detail-grid">
+          <dt>{{ t('project.detail.name') }}</dt>
+          <dd>{{ project.name }}</dd>
+
+          <dt>{{ t('project.detail.description') }}</dt>
+          <dd>{{ project.description or t('project.detail.no_description') }}</dd>
+
+          <dt>{{ t('project.detail.created_at') }}</dt>
+          <dd>{{ project.created_at.strftime('%Y-%m-%d %H:%M') }}</dd>
+        </dl>
+
+        <div class="detail-actions">
+          <a class="btn btn-secondary" href="{{ url_for('bp.project_update', project_id=project.id) }}">
+            {{ t('project.detail.edit') }}
+          </a>
+          <form method="post" action="{{ url_for('bp.project_delete', project_id=project.id) }}" data-confirm="{{ t('project.list.delete_confirm') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-danger" type="submit">
+              {{ t('project.detail.delete') }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/project.js') }}" defer></script>
+{% endblock %}

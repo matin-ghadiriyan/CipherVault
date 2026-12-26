@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ t('project.list.title') }}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/project.css') }}">
+{% endblock %}
+{% block content %}
+<div class="project-page">
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <h1>{{ t('project.list.heading') }}</h1>
+        <p class="muted">{{ t('project.list.subtitle') }}</p>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-primary" href="{{ url_for('bp.project_create') }}">
+          {{ t('project.list.create') }}
+        </a>
+      </div>
+    </div>
+
+    {% if projects %}
+      <div class="project-grid">
+        {% for item in projects %}
+          <article class="project-card">
+            <div class="project-card-top">
+              <div class="project-icon" aria-hidden="true">{{ item.name[:1]|upper }}</div>
+              <h2>{{ item.name }}</h2>
+            </div>
+
+            {% if item.description %}
+              <p class="clamp">{{ item.description }}</p>
+            {% endif %}
+
+            <div class="project-meta">
+              {{ t('project.list.created_at') }}: {{ item.created_at.strftime('%Y-%m-%d %H:%M') }}
+            </div>
+
+            <div class="project-actions">
+              <a class="btn btn-secondary btn-sm" href="{{ url_for('bp.project_detail', project_id=item.id) }}">
+                {{ t('project.list.view') }}
+              </a>
+              <a class="btn btn-ghost btn-sm" href="{{ url_for('bp.project_update', project_id=item.id) }}">
+                {{ t('project.list.edit') }}
+              </a>
+              <form method="post" action="{{ url_for('bp.project_delete', project_id=item.id) }}" data-confirm="{{ t('project.list.delete_confirm') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-danger btn-sm" type="submit">
+                  {{ t('project.list.delete') }}
+                </button>
+              </form>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true">+</div>
+        <h2>{{ t('project.list.empty') }}</h2>
+        <p>{{ t('project.list.empty_description') }}</p>
+        <a class="btn btn-primary" href="{{ url_for('bp.project_create') }}">
+          {{ t('project.list.create') }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/project.js') }}" defer></script>
+{% endblock %}

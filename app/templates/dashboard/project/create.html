@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ t('project.create.title') }}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/project.css') }}">
+{% endblock %}
+{% block content %}
+<div class="project-page">
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <h1>{{ t('project.create.heading') }}</h1>
+        <p class="muted">{{ t('project.create.subtitle') }}</p>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="{{ url_for('bp.project_list') }}">
+          {{ t('project.create.cancel') }}
+        </a>
+      </div>
+    </div>
+
+    <form class="form-card" method="post" action="{{ url_for('bp.project_create') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="field">
+        <label for="name">
+          {{ t('project.create.name') }}
+          <span class="required" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          value="{{ values.get('name', '') }}"
+          placeholder="{{ t('project.create.name_placeholder') }}"
+          maxlength="100"
+          required
+          autofocus
+        >
+        <span class="hint">{{ t('project.create.name_help') }}</span>
+      </div>
+
+      <div class="field">
+        <label for="description">
+          {{ t('project.create.description') }}
+          <span class="hint-inline">({{ t('project.create.optional') }})</span>
+        </label>
+        <textarea
+          id="description"
+          name="description"
+          placeholder="{{ t('project.create.description_placeholder') }}"
+          maxlength="500"
+        >{{ values.get('description', '') }}</textarea>
+        <span class="hint">{{ t('project.create.description_help') }}</span>
+      </div>
+
+      <div class="form-actions">
+        <a class="btn btn-ghost" href="{{ url_for('bp.project_list') }}">
+          {{ t('project.create.cancel') }}
+        </a>
+        <button class="btn btn-primary" type="submit">
+          {{ t('project.create.submit') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

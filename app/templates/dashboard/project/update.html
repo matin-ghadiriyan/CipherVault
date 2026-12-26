@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ t('project.update.title') }}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/project.css') }}">
+{% endblock %}
+{% block content %}
+<div class="project-page">
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <h1>{{ t('project.update.heading') }}</h1>
+        <p class="muted">{{ t('project.update.subtitle') }}</p>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="{{ url_for('bp.project_detail', project_id=project.id) }}">
+          {{ t('project.update.cancel') }}
+        </a>
+      </div>
+    </div>
+
+    <form class="form-card" method="post" action="{{ url_for('bp.project_update', project_id=project.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="field">
+        <label for="name">
+          {{ t('project.update.name') }}
+          <span class="required" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          value="{{ values.get('name', project.name) }}"
+          maxlength="100"
+          required
+          autofocus
+        >
+      </div>
+
+      <div class="field">
+        <label for="description">
+          {{ t('project.update.description') }}
+          <span class="hint-inline">({{ t('project.create.optional') }})</span>
+        </label>
+        <textarea
+          id="description"
+          name="description"
+          maxlength="500"
+        >{{ values.get('description', project.description or '') }}</textarea>
+      </div>
+
+      <div class="form-actions">
+        <a class="btn btn-ghost" href="{{ url_for('bp.project_detail', project_id=project.id) }}">
+          {{ t('project.update.cancel') }}
+        </a>
+        <button class="btn btn-primary" type="submit">
+          {{ t('project.update.submit') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
